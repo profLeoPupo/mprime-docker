@@ -83,8 +83,9 @@ O MPrime foi feito para:
 
 Por padrão neste projeto:
 
-* Uso inicial: **1 núcleo**
-* Configurável facilmente
+* Uso inicial: **1 núcleo** (limite `cpus` no `docker-compose.yml`)
+* Configurável com `./scripts/set-cpu.sh <núcleos>`, que grava o limite
+  em `.env` para ele sobreviver a recriação do container e reboot
 
 ---
 
@@ -134,6 +135,10 @@ Requisitos:
 
 * Docker Desktop instalado (WSL2)
 
+O container é Linux, então o script baixa o mprime Linux64 para a pasta
+`data/` e abre o menu de configuração dentro de um container temporário.
+Não é o `prime95.exe` do Windows.
+
 ---
 
 ## 🔧 Configuração Inicial
@@ -165,6 +170,9 @@ Você irá definir:
 ```bash
 ./scripts/stop.sh
 ```
+
+Atenção: com `restart: unless-stopped`, container parado manualmente
+**não volta sozinho** no reboot. Para religar, rode `./scripts/start.sh`.
 
 ---
 

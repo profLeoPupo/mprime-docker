@@ -4,6 +4,14 @@ services:
     container_name: mprime
     restart: unless-stopped
     working_dir: /mprime
+    # Limite de CPU do container. Padrao: 1 nucleo, como o README promete.
+    # Ajuste com ./scripts/set-cpu.sh <nucleos> (grava em .env e recria).
+    cpus: "${MPRIME_CPUS:-1.0}"
     volumes:
       - ./data:/mprime
     command: ["./mprime", "-d"]
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
