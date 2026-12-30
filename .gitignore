@@ -19,3 +19,6 @@ p*
 
 # sistema
 .DS_Store
+
+# limite de CPU local (scripts/set-cpu.sh)
+.env
